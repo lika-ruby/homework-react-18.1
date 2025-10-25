@@ -1,6 +1,10 @@
 import { Buttons, Btn } from "./FeedbackOptions.js";
 
-export const FeedbackOptions = ({ countFeedbackToState }) => {
+import { FeedbackContext } from "../../contexts/FeedbackContext.jsx";
+import React, { useContext } from "react";
+
+export const FeedbackOptions = () => {
+  const { countFeedbackToState } = useContext(FeedbackContext);
   return (
     <Buttons>
       <Btn id="good-btn" onClick={countFeedbackToState}>

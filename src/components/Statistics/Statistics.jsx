@@ -1,13 +1,20 @@
 import { List, Title, Text, Span } from "./Statistics.js";
 
-export const Statistics = ({
-  good,
-  neutral,
-  bad,
-  total,
-  positivePercentage,
-  feedbackType,
-}) => {
+import { FeedbackContext } from "../../contexts/FeedbackContext.jsx";
+import React, { useContext } from "react";
+
+export const Statistics = () => {
+  const {
+    good,
+    neutral,
+    bad,
+    countTotalFeedback,
+    countPositiveFeedbackPercentage,
+    feedbackType,
+  } = useContext(FeedbackContext);
+
+  const total = countTotalFeedback();
+  const positivePercentage = countPositiveFeedbackPercentage();
   return (
     <section>
       <Title>Statistics</Title>
@@ -39,7 +46,7 @@ export const Statistics = ({
         </li>
         <li>
           <Text>
-            The last checked: <Span>{feedbackType}</Span>
+            The last checked: <Span>{feedbackType.current}</Span>
           </Text>
         </li>
       </List>
