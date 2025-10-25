@@ -6,6 +6,7 @@ export const Statistics = ({
   bad,
   total,
   positivePercentage,
+  feedbackType,
 }) => {
   return (
     <section>
@@ -34,6 +35,11 @@ export const Statistics = ({
         <li>
           <Text>
             Positive feedback: <Span>{positivePercentage}%</Span>
+          </Text>
+        </li>
+        <li>
+          <Text>
+            The last checked: <Span>{feedbackType}</Span>
           </Text>
         </li>
       </List>

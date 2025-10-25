@@ -3,15 +3,23 @@ import { FeedbackOptions } from "../FeedbackOptions/FeedbackOptions.jsx";
 import { Notification } from "../Notification/Notification.jsx";
 import { Title } from "./Section.js";
 
-export const Section = ({
-  good,
-  neutral,
-  bad,
-  total,
-  positivePercentage,
-  countFeedbackToState,
-  title,
-}) => {
+import { FeedbackContext } from "../../contexts/FeedbackContext.jsx";
+import React, { useContext } from "react";
+
+export const Section = ({ title }) => {
+  const {
+    good,
+    neutral,
+    bad,
+    countTotalFeedback,
+    countPositiveFeedbackPercentage,
+    countFeedbackToState,
+    feedbackType,
+  } = useContext(FeedbackContext);
+
+  const total = countTotalFeedback();
+  const positivePercentage = countPositiveFeedbackPercentage();
+
   return (
     <section>
       <Title>{title}</Title>
@@ -25,6 +33,7 @@ export const Section = ({
           bad={bad}
           total={total}
           positivePercentage={positivePercentage}
+          feedbackType={feedbackType.current}
         />
       )}
     </section>
