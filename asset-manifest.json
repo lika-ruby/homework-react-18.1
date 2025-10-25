@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/homework-react-18.1/static/css/main.f855e6bc.css",
+    "main.js": "/homework-react-18.1/static/js/main.e113ce6a.js",
+    "index.html": "/homework-react-18.1/index.html",
+    "main.f855e6bc.css.map": "/homework-react-18.1/static/css/main.f855e6bc.css.map",
+    "main.e113ce6a.js.map": "/homework-react-18.1/static/js/main.e113ce6a.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.f855e6bc.css",
+    "static/js/main.e113ce6a.js"
+  ]
+}
